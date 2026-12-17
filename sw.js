@@ -1,5 +1,5 @@
 /* XAUUSD Replay: funciona sin internet. La app se guarda en "xr-app-VERSION"; los datos importados en "xr-data" (no se borran al actualizar) */
-const V="xr-app-4581bb960a",DATA="xr-data";
+const V="xr-app-5d6b7ef064",DATA="xr-data";
 const APP=["./","index.html","manifest.webmanifest","icon-180.png","icon-192.png","icon-512.png","fonts/IBMPlexMono-Regular.ttf","fonts/IBMPlexMono-Bold.ttf"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(APP)).then(()=>self.skipWaiting()));});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("xr-app-")&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
